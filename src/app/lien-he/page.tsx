@@ -44,7 +44,7 @@ export default function ContactPage() {
                     Hotline
                   </p>
                   <p className="font-mono text-sm font-bold text-[var(--color-foreground)]">
-                    {company.hotline}
+                    {company.hotlineDisplay}
                   </p>
                 </div>
               </a>

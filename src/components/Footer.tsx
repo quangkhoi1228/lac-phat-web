@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Building2, Factory, FileText, MapPin, Phone } from "lucide-react";
+import { Building2, Factory, FileText, Mail, MapPin, Phone } from "lucide-react";
 import { company, nav } from "@/data/content";
 
 export function Footer() {
@@ -72,13 +72,32 @@ export function Footer() {
               <Factory className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" />
               <span>{company.factory2}</span>
             </li>
-            <li className="pt-1">
+            <li className="flex items-start gap-2.5">
+              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" />
+              <span>
+                Tel: {company.phone} | Fax: {company.fax}
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" />
+              <a href={`mailto:${company.email}`} className="hover:text-white">
+                {company.email}
+              </a>
+            </li>
+            <li className="flex flex-wrap gap-2 pt-1">
               <a
                 href={`tel:${company.hotline.replace(/\./g, "")}`}
                 className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3.5 py-2 font-mono text-sm font-semibold text-white transition hover:border-[var(--color-brand-gold)]/60 hover:bg-white/15"
               >
                 <Phone className="h-4 w-4 text-[var(--color-brand-gold)]" />
-                Hotline: {company.hotline}
+                {company.hotline}
+              </a>
+              <a
+                href={`tel:${company.hotline2.replace(/\./g, "")}`}
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3.5 py-2 font-mono text-sm font-semibold text-white transition hover:border-[var(--color-brand-gold)]/60 hover:bg-white/15"
+              >
+                <Phone className="h-4 w-4 text-[var(--color-brand-gold)]" />
+                {company.hotline2}
               </a>
             </li>
           </ul>

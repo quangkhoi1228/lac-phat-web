@@ -308,7 +308,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3.5 font-mono text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
               >
                 <Phone className="h-4 w-4 text-[var(--color-brand-gold)]" />
-                {company.hotline}
+                {company.hotlineDisplay}
               </a>
               <Link
                 href="/lien-he"

@@ -49,7 +49,7 @@ export function Header() {
               className="inline-flex items-center gap-1.5 font-mono font-medium text-white transition hover:text-[var(--color-brand-gold)]"
             >
               <Phone className="h-3 w-3 text-[var(--color-brand-gold)]" />
-              {company.hotline}
+              {company.hotlineDisplay}
             </a>
             <Link
               href="/lien-he"
@@ -170,7 +170,7 @@ export function Header() {
               className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-semibold text-white"
             >
               <Phone className="h-4 w-4" />
-              Gọi hotline: {company.hotline}
+              Gọi hotline: {company.hotlineDisplay}
             </a>
           </div>
         </div>

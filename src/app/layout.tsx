@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${company.name} | Hóa chất xử lý bề mặt`,
+    default: `${company.legalName} | Hóa chất xử lý bề mặt`,
     template: `%s | ${company.name}`,
   },
   description: company.tagline,

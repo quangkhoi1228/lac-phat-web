@@ -23,7 +23,7 @@ export default function AboutPage() {
       : [
           "Công nghệ hóa chất hiện đại chuyển giao từ Mỹ",
           "Chuyên sâu cho ngành sơn tĩnh điện, xi mạ, nhôm, tôn và inox",
-          "Hai nhà máy tại Bình Dương & Long An đáp ứng cung ứng ổn định",
+          "Hai nhà máy tại Hưng Long, TP. Hồ Chí Minh và KCN Thái Hòa, Tây Ninh đáp ứng cung ứng ổn định",
           "Đội ngũ kỹ sư hỗ trợ kiểm tra bể và tối ưu quy trình tại nhà máy",
         ];
 
@@ -103,7 +103,7 @@ export default function AboutPage() {
               <li className="flex items-center gap-2.5 font-mono text-sm font-semibold text-[var(--color-foreground)]">
                 <Phone className="h-4 w-4 shrink-0 text-[var(--color-accent)]" />
                 <a href={`tel:${company.hotline.replace(/\./g, "")}`}>
-                  Hotline: {company.hotline}
+                  Hotline: {company.hotlineDisplay}
                 </a>
               </li>
             </ul>

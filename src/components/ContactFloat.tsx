@@ -10,11 +10,11 @@ export function ContactFloat() {
     <div className="fixed right-4 bottom-5 z-40 flex flex-col items-end gap-3">
       <a
         href={`tel:${phone}`}
-        aria-label={`Gọi hotline ${company.hotline}`}
+        aria-label={`Gọi hotline ${company.hotlineDisplay}`}
         className="group flex items-center gap-2.5"
       >
         <span className="pointer-events-none hidden rounded-lg bg-[var(--color-primary)] px-2.5 py-1 text-xs font-semibold text-white opacity-0 shadow-md transition group-hover:opacity-100 md:block">
-          Hotline: {company.hotline}
+          Hotline: {company.hotlineDisplay}
         </span>
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-brand-red)] text-white shadow-lg ring-4 ring-[var(--color-brand-red)]/20 transition duration-200 group-hover:scale-105">
           <Phone className="h-5 w-5" />

@@ -64,7 +64,7 @@ export type PageContent = {
 
 export const company = {
   name: "Lạc Phát",
-  legalName: "CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI & DỊCH VỤ LẠC PHÁT",
+  legalName: "CÔNG TY TNHH CÔNG NGHỆ UNIV-LẠC PHÁT",
   tagline: "Hóa chất xử lý bề mặt kim loại — sơn tĩnh điện, xi mạ, nhôm, tôn & inox",
   about: companyCopy.about,
   aboutExtended: companyCopy.aboutExtended,
@@ -72,13 +72,15 @@ export const company = {
   homeAbout: companyCopy.homeAbout as string,
   taxId: "0305866900",
   hotline: "0904.134.979",
+  hotline2: "0988.857.376",
+  hotlineDisplay: "0904.134.979 - 0988.857.376",
   phone: "84.822119768",
   fax: "84.838254349",
   email: companyCopy.email,
-  office: "VPĐD: 25 Đường số 23, P.4, Q.4, TP HCM",
-  headquarters: "Trụ sở: 209/87 Bến Vân Đồn, P.5, Q.4, TP HCM",
-  factory1: "Nhà máy 1: 8B Đường Chiêu Liêu, TX. Dĩ An, Bình Dương",
-  factory2: "Nhà máy 2: KCN Thái Hòa, Long An (đang xây dựng)",
+  office: "VPĐD: 198 Võ Văn Kiệt, Phường Bến Thành, TP. Hồ Chí Minh",
+  headquarters: "Trụ sở: 209/87 Bến Vân Đồn, Phường Vĩnh Hội, TP. Hồ Chí Minh",
+  factory1: "Nhà máy 1: B4/17c, Ấp 2, Xã Hưng Long, TP. Hồ Chí Minh",
+  factory2: "Nhà máy 2: KCN Thái Hòa, Tỉnh Tây Ninh (Nhà máy mới đang xây dựng)",
   zalo: "0904134979",
   facebook: "https://www.facebook.com/",
 };
