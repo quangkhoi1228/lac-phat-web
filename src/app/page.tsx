@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar, CheckCircle2, Phone, Play } from "lucide-react";
@@ -12,7 +13,15 @@ import {
   products,
   videos,
 } from "@/data/content";
+import { DEFAULT_DESCRIPTION, buildMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
+
+export const metadata: Metadata = buildMetadata({
+  title: `${company.legalName} | Hóa chất xử lý bề mặt kim loại`,
+  description: DEFAULT_DESCRIPTION,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   const capabilities =
@@ -26,6 +35,9 @@ export default function HomePage() {
 
   return (
     <>
+      <h1 className="sr-only">
+        {company.legalName} — Hóa chất xử lý bề mặt kim loại
+      </h1>
       <Hero />
 
       <section className="bg-grid-industrial relative overflow-hidden bg-[var(--color-primary)] text-white">

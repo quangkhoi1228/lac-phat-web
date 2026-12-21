@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
 import { Building2, Factory, FileText, MapPin, Phone, Printer } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { JsonLd } from "@/components/JsonLd";
 import { company } from "@/data/content";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Liên hệ",
-};
+  description: `Liên hệ ${company.legalName} để tư vấn hóa chất xử lý bề mặt và báo giá. Hotline ${company.hotlineDisplay}. Email ${company.email}.`,
+  path: "/lien-he",
+});
 
 export default function ContactPage() {
   return (
     <div>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Trang chủ", path: "/" },
+          { name: "Liên hệ", path: "/lien-he" },
+        ])}
+      />
       <section className="bg-grid-light border-b border-[var(--color-border)] bg-gradient-to-br from-[#eef4fb] via-[#f8fafc] to-white py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <p className="text-xs font-bold tracking-[0.2em] text-[var(--color-brand-blue)] uppercase">

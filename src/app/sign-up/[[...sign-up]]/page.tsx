@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import { SignUp } from "@clerk/nextjs";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Đăng ký",
+  description: "Đăng ký tài khoản Lạc Phát.",
+  path: "/sign-up",
+  noIndex: true,
+});
 
 export default function SignUpPage() {
   if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {

@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, Calendar } from "lucide-react";
-import { getPost, posts } from "@/data/content";
+import { JsonLd } from "@/components/JsonLd";
+import { company, getPost, posts } from "@/data/content";
+import { absoluteUrl, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -15,8 +17,23 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
-  if (!post) return { title: "Tin tức" };
-  return { title: post.title, description: post.excerpt };
+  if (!post) {
+    return buildMetadata({
+      title: "Tin tức",
+      description: "Tin tức kỹ thuật Lạc Phát.",
+      path: "/tin-tuc",
+      noIndex: true,
+    });
+  }
+  return buildMetadata({
+    title: post.title,
+    description: post.excerpt,
+    path: `/tin-tuc/${post.slug}`,
+    image: post.image,
+    imageAlt: post.title,
+    type: "article",
+    publishedTime: post.publishedAt,
+  });
 }
 
 export default async function NewsDetailPage({ params }: Props) {
@@ -26,6 +43,31 @@ export default async function NewsDetailPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 md:px-6 md:py-16">
+      <JsonLd
+        data={[
+          {
+            "@type": "Article",
+            headline: post.title,
+            description: post.excerpt,
+            image: absoluteUrl(post.image),
+            datePublished: post.publishedAt,
+            inLanguage: "vi-VN",
+            author: {
+              "@type": "Organization",
+              name: company.legalName,
+            },
+            publisher: {
+              "@id": `${absoluteUrl("/").replace(/\/$/, "")}/#organization`,
+            },
+            mainEntityOfPage: absoluteUrl(`/tin-tuc/${post.slug}`),
+          },
+          breadcrumbJsonLd([
+            { name: "Trang chủ", path: "/" },
+            { name: "Tin tức", path: "/tin-tuc" },
+            { name: post.title, path: `/tin-tuc/${post.slug}` },
+          ]),
+        ]}
+      />
       <Link
         href="/tin-tuc"
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-accent)] transition hover:text-[var(--color-accent-dark)]"

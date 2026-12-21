@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import {
   ArrowRight,
   Building2,
@@ -11,10 +12,13 @@ import {
   Phone,
 } from "lucide-react";
 import { company } from "@/data/content";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Giới thiệu",
-};
+  description: `${company.about} ${company.aboutExtended}`,
+  path: "/gioi-thieu",
+});
 
 export default function AboutPage() {
   const pillars =
@@ -29,10 +33,16 @@ export default function AboutPage() {
 
   return (
     <div>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Trang chủ", path: "/" },
+          { name: "Giới thiệu", path: "/gioi-thieu" },
+        ])}
+      />
       <section className="bg-grid-industrial relative isolate overflow-hidden bg-[var(--color-primary)] py-16 text-white md:py-24">
         <Image
           src="/media/banners/banner-03-1.jpg"
-          alt=""
+          alt="Nhà máy và hoạt động sản xuất Lạc Phát"
           fill
           className="object-cover opacity-25"
           priority

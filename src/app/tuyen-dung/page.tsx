@@ -2,16 +2,27 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Briefcase, Calendar } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { jobs } from "@/data/content";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Tuyển dụng",
-};
+  description:
+    "Cơ hội nghề nghiệp tại Công ty TNHH Công nghệ UNIV-Lạc Phát. Ứng tuyển vị trí kinh doanh hóa chất xử lý bề mặt kim loại.",
+  path: "/tuyen-dung",
+});
 
 export default function CareersPage() {
   return (
     <div>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Trang chủ", path: "/" },
+          { name: "Tuyển dụng", path: "/tuyen-dung" },
+        ])}
+      />
       <section className="bg-grid-light border-b border-[var(--color-border)] bg-gradient-to-br from-[#eef4fb] via-[#f8fafc] to-white py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <p className="text-xs font-bold tracking-[0.2em] text-[var(--color-brand-blue)] uppercase">

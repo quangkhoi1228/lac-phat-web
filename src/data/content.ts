@@ -132,6 +132,10 @@ export const pages = pagesJson as Record<string, PageContent>;
 
 export const heroes = [
   {
+    src: "/media/banners/banner-01-1.jpg",
+    alt: "Chúc mừng năm mới từ Lạc Phát",
+  },
+  {
     src: "/media/banners/home-factory.png",
     alt: "Nhà máy hóa chất Lạc Phát",
   },

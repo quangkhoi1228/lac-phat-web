@@ -2,15 +2,46 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ExternalLink } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { videos } from "@/data/content";
+import { absoluteUrl, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Video",
-};
+  description:
+    "Video quy trình xử lý bề mặt kim loại trước sơn tĩnh điện và xi mạ công nghiệp của Lạc Phát.",
+  path: "/video",
+});
 
 export default function VideoPage() {
   return (
     <div>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Trang chủ", path: "/" },
+            { name: "Video", path: "/video" },
+          ]),
+          {
+            "@type": "ItemList",
+            itemListElement: videos.map((video, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              item: {
+                "@type": "VideoObject",
+                name: video.title,
+                thumbnailUrl: absoluteUrl(video.thumbnail),
+                embedUrl: video.youtubeId
+                  ? `https://www.youtube.com/embed/${video.youtubeId}`
+                  : undefined,
+                contentUrl: video.youtubeId
+                  ? `https://www.youtube.com/watch?v=${video.youtubeId}`
+                  : undefined,
+              },
+            })),
+          },
+        ]}
+      />
       <section className="bg-grid-light border-b border-[var(--color-border)] bg-gradient-to-br from-[#eef4fb] via-[#f8fafc] to-white py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <p className="text-xs font-bold tracking-[0.2em] text-[var(--color-brand-blue)] uppercase">

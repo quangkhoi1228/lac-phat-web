@@ -4,14 +4,17 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ChevronRight } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { JsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductSections } from "@/components/ProductSections";
 import {
+  company,
   getCategory,
   getProduct,
   getProductsByCategory,
   products,
 } from "@/data/content";
+import { absoluteUrl, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,8 +25,22 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = getProduct(slug);
-  if (!product) return { title: "Sản phẩm" };
-  return { title: product.name, description: product.summary };
+  if (!product) {
+    return buildMetadata({
+      title: "Sản phẩm",
+      description: "Sản phẩm hóa chất xử lý bề mặt Lạc Phát.",
+      path: "/san-pham",
+      noIndex: true,
+    });
+  }
+
+  return buildMetadata({
+    title: product.name,
+    description: product.intro || product.summary,
+    path: `/san-pham/${product.slug}`,
+    image: product.image,
+    imageAlt: product.name,
+  });
 }
 
 export default async function ProductDetailPage({ params }: Props) {
@@ -38,8 +55,43 @@ export default async function ProductDetailPage({ params }: Props) {
 
   const highlightSpecs = product.specs?.slice(0, 4) ?? [];
 
+  const productUrl = absoluteUrl(`/san-pham/${product.slug}`);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 md:px-6 md:py-14">
+      <JsonLd
+        data={[
+          {
+            "@type": "Product",
+            name: product.name,
+            sku: product.sku,
+            image: absoluteUrl(product.image),
+            description: product.intro || product.summary,
+            brand: {
+              "@type": "Brand",
+              name: company.name,
+            },
+            manufacturer: {
+              "@id": `${absoluteUrl("/").replace(/\/$/, "")}/#organization`,
+            },
+            category: category?.name,
+            url: productUrl,
+          },
+          breadcrumbJsonLd([
+            { name: "Trang chủ", path: "/" },
+            { name: "Sản phẩm", path: "/san-pham" },
+            ...(category
+              ? [
+                  {
+                    name: category.name,
+                    path: `/san-pham?category=${category.slug}`,
+                  },
+                ]
+              : []),
+            { name: product.name, path: `/san-pham/${product.slug}` },
+          ]),
+        ]}
+      />
       <nav
         aria-label="Breadcrumb"
         className="mb-8 flex flex-wrap items-center gap-1.5 text-sm text-[var(--color-muted-foreground)]"

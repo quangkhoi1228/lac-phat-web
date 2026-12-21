@@ -1,17 +1,54 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/ProductCard";
-import { categories, getProductsByCategory, products } from "@/data/content";
+import {
+  categories,
+  getCategory,
+  getProductsByCategory,
+  products,
+} from "@/data/content";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { cn, matchesSearch, normalizeSearch } from "@/lib/utils";
-
-export const metadata: Metadata = {
-  title: "Sản phẩm",
-};
 
 type Props = {
   searchParams: Promise<{ category?: string; q?: string }>;
 };
+
+export async function generateMetadata({
+  searchParams,
+}: Props): Promise<Metadata> {
+  const { category, q } = await searchParams;
+  const selected = category ? getCategory(category) : undefined;
+  const query = q?.trim();
+
+  if (query) {
+    return buildMetadata({
+      title: `Tìm kiếm: ${query}`,
+      description: `Kết quả tìm kiếm hóa chất xử lý bề mặt cho từ khóa “${query}” tại Lạc Phát.`,
+      path: `/san-pham?q=${encodeURIComponent(query)}`,
+      noIndex: true,
+    });
+  }
+
+  if (selected) {
+    return buildMetadata({
+      title: selected.name,
+      description: `${selected.description} Danh mục hóa chất Lạc Phát cho xử lý bề mặt kim loại.`,
+      path: `/san-pham?category=${selected.slug}`,
+      image: selected.image,
+      imageAlt: selected.name,
+    });
+  }
+
+  return buildMetadata({
+    title: "Sản phẩm",
+    description:
+      "Danh mục hóa chất xử lý bề mặt kim loại Lạc Phát: tẩy dầu, photphat, định hình, xi mạ, nhôm, tôn, inox và xử lý nước.",
+    path: "/san-pham",
+  });
+}
 
 export default async function ProductsPage({ searchParams }: Props) {
   const { category, q } = await searchParams;
@@ -31,6 +68,12 @@ export default async function ProductsPage({ searchParams }: Props) {
 
   return (
     <div>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Trang chủ", path: "/" },
+          { name: "Sản phẩm", path: "/san-pham" },
+        ])}
+      />
       <section className="bg-grid-light border-b border-[var(--color-border)] bg-gradient-to-br from-[#eef4fb] via-[#f8fafc] to-white py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <p className="text-xs font-bold tracking-[0.2em] text-[var(--color-brand-blue)] uppercase">

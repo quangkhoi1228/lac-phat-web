@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import { SignIn } from "@clerk/nextjs";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Đăng nhập",
+  description: "Đăng nhập tài khoản Lạc Phát.",
+  path: "/sign-in",
+  noIndex: true,
+});
 
 export default function SignInPage() {
   if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {

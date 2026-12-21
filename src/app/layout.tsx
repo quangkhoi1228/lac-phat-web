@@ -1,11 +1,20 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Suspense } from "react";
 import { ContactFloat } from "@/components/ContactFloat";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 import { Providers } from "@/components/Providers";
 import { company } from "@/data/content";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_OG_IMAGE,
+  SEO_KEYWORDS,
+  getSiteUrl,
+  organizationJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -20,14 +29,66 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#172b4d",
+  colorScheme: "light",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
-    default: `${company.legalName} | Hóa chất xử lý bề mặt`,
+    default: `${company.legalName} | Hóa chất xử lý bề mặt kim loại`,
     template: `%s | ${company.name}`,
   },
-  description: company.tagline,
+  description: DEFAULT_DESCRIPTION,
+  applicationName: company.name,
+  keywords: SEO_KEYWORDS,
+  authors: [{ name: company.legalName }],
+  creator: company.legalName,
+  publisher: company.legalName,
+  category: "industrial chemicals",
+  alternates: {
+    canonical: "/",
+    languages: {
+      "vi-VN": "/",
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    url: "/",
+    siteName: company.legalName,
+    title: `${company.legalName} | Hóa chất xử lý bề mặt kim loại`,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1440,
+        height: 518,
+        alt: "Nhà máy hóa chất Lạc Phát",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${company.legalName} | Hóa chất xử lý bề mặt kim loại`,
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
   icons: {
     icon: "/media/brand/logo-mark.png",
+    apple: "/media/brand/logo-mark.png",
   },
 };
 
@@ -42,6 +103,7 @@ export default function RootLayout({
       className={`${jakarta.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans selection:bg-[var(--color-accent)]/15 selection:text-[var(--color-accent)]">
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <Providers>
           <a
             href="#content"

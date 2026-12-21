@@ -33,6 +33,7 @@ export function Hero() {
             alt={slide.alt}
             fill
             priority={i === 0}
+            aria-hidden={i !== index}
             className={`object-cover transition-opacity duration-700 ease-out ${
               i === index ? "opacity-100" : "opacity-0"
             }`}

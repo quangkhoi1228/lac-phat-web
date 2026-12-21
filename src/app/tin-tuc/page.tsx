@@ -2,16 +2,27 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Calendar } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { posts } from "@/data/content";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Tin tức",
-};
+  description:
+    "Tin tức và bài viết kỹ thuật về xử lý bề mặt kim loại, phốt phát kẽm, sơn tĩnh điện và xi mạ từ Lạc Phát.",
+  path: "/tin-tuc",
+});
 
 export default function NewsPage() {
   return (
     <div>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Trang chủ", path: "/" },
+          { name: "Tin tức", path: "/tin-tuc" },
+        ])}
+      />
       <section className="bg-grid-light border-b border-[var(--color-border)] bg-gradient-to-br from-[#eef4fb] via-[#f8fafc] to-white py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <p className="text-xs font-bold tracking-[0.2em] text-[var(--color-brand-blue)] uppercase">
