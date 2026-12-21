@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #141821;
+  --color-primary: #0a2458;
   --color-on-primary: #ffffff;
-  --color-secondary: #374151;
+  --color-secondary: #334766;
   --color-on-secondary: #ffffff;
-  --color-accent: #c81018;
-  --color-accent-dark: #9e0b12;
+  --color-accent: #d91e18;
+  --color-accent-dark: #b31510;
   --color-on-accent: #ffffff;
-  --color-background: #f9f8f7;
-  --color-foreground: #111827;
+  --color-background: #f5f8fc;
+  --color-foreground: #091d42;
   --color-card: #ffffff;
-  --color-card-foreground: #111827;
-  --color-muted: #f1efed;
-  --color-muted-foreground: #525866;
-  --color-border: #e6e2df;
+  --color-card-foreground: #091d42;
+  --color-muted: #ebf0f7;
+  --color-muted-foreground: #4c6082;
+  --color-border: #dbe4f0;
   --color-destructive: #dc2626;
-  --color-ring: #c81018;
+  --color-ring: #0150c9;
   --color-brand-red: #ee2d29;
   --color-brand-blue: #0150c9;
   --color-brand-gold: #facc15;
@@ -61,14 +61,14 @@ button {
 
 .bg-grid-industrial {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
 .bg-grid-light {
   background-image:
-    linear-gradient(to right, rgba(200, 16, 24, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(200, 16, 24, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(1, 80, 201, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(1, 80, 201, 0.035) 1px, transparent 1px);
   background-size: 32px 32px;
 }

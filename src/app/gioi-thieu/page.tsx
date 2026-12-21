@@ -37,7 +37,7 @@ export default function AboutPage() {
           className="object-cover opacity-25"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060b16]/90 via-[#0b1324]/75 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#06183d]/92 via-[#0a2458]/80 to-transparent" />
         <div className="relative mx-auto max-w-7xl px-4 md:px-6">
           <p className="text-xs font-bold tracking-[0.2em] text-[var(--color-brand-gold)] uppercase">
             Giới thiệu doanh nghiệp

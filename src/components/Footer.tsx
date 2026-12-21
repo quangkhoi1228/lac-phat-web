@@ -104,7 +104,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 bg-black/20 py-4">
+      <div className="border-t border-white/10 bg-[#06183d]/60 py-4">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-white/55 sm:flex-row md:px-6">
           <p>© {new Date().getFullYear()} {company.name}. Bảo lưu mọi quyền.</p>
           <p>Hóa chất xử lý bề mặt kim loại công nghiệp</p>

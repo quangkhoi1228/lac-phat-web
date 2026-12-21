@@ -187,7 +187,7 @@ export default function HomePage() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width:768px) 100vw, 33vw"
                 />
-                <div className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/40" />
+                <div className="absolute inset-0 bg-[#0a2458]/30 transition-colors group-hover:bg-[#0a2458]/45" />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/40 bg-white/20 text-white shadow-lg backdrop-blur-md transition-transform duration-300 group-hover:scale-110 group-hover:bg-[var(--color-accent)]">
                     <Play className="ml-0.5 h-6 w-6 fill-current" />
