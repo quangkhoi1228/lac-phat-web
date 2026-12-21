@@ -45,7 +45,7 @@ export function Hero() {
             <button
               type="button"
               aria-label="Slide trước"
-              className="absolute top-1/2 left-3 z-10 -translate-y-1/2 cursor-pointer rounded-full border border-white/30 bg-[#0a2458]/55 p-2 text-white backdrop-blur-sm transition hover:bg-[#0a2458]/80 md:left-5"
+              className="absolute top-1/2 left-3 z-10 -translate-y-1/2 cursor-pointer rounded-full border border-white/30 bg-[#172b4d]/45 p-2 text-white backdrop-blur-sm transition hover:bg-[#172b4d]/70 md:left-5"
               onClick={() =>
                 setIndex((i) => (i - 1 + heroes.length) % heroes.length)
               }
@@ -55,7 +55,7 @@ export function Hero() {
             <button
               type="button"
               aria-label="Slide sau"
-              className="absolute top-1/2 right-3 z-10 -translate-y-1/2 cursor-pointer rounded-full border border-white/30 bg-[#0a2458]/55 p-2 text-white backdrop-blur-sm transition hover:bg-[#0a2458]/80 md:right-5"
+              className="absolute top-1/2 right-3 z-10 -translate-y-1/2 cursor-pointer rounded-full border border-white/30 bg-[#172b4d]/45 p-2 text-white backdrop-blur-sm transition hover:bg-[#172b4d]/70 md:right-5"
               onClick={() => setIndex((i) => (i + 1) % heroes.length)}
             >
               <ChevronRight className="h-5 w-5" />

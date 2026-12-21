@@ -6,7 +6,7 @@ import { company, nav } from "@/data/content";
 export function Footer() {
   return (
     <footer className="bg-grid-industrial relative mt-auto border-t border-white/10 bg-[var(--color-primary)] text-white">
-      <div className="h-1 w-full bg-gradient-to-r from-[var(--color-brand-red)] via-[var(--color-brand-gold)] to-[var(--color-brand-blue)]" />
+      <div className="h-0.5 w-full bg-gradient-to-r from-[var(--color-brand-blue)] via-[var(--color-brand-red)]/80 to-[var(--color-brand-blue)]" />
 
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.35fr_0.85fr_1.3fr] md:px-6 lg:py-16">
         <div>
@@ -104,7 +104,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 bg-[#06183d]/60 py-4">
+      <div className="border-t border-white/10 bg-black/15 py-4">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-white/55 sm:flex-row md:px-6">
           <p>© {new Date().getFullYear()} {company.name}. Bảo lưu mọi quyền.</p>
           <p>Hóa chất xử lý bề mặt kim loại công nghiệp</p>

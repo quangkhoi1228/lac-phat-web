@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #0a2458;
+  --color-primary: #172b4d;
   --color-on-primary: #ffffff;
-  --color-secondary: #334766;
+  --color-secondary: #475569;
   --color-on-secondary: #ffffff;
-  --color-accent: #d91e18;
-  --color-accent-dark: #b31510;
+  --color-accent: #c81e24;
+  --color-accent-dark: #a6171c;
   --color-on-accent: #ffffff;
-  --color-background: #f5f8fc;
-  --color-foreground: #091d42;
+  --color-background: #f8fafc;
+  --color-foreground: #1e293b;
   --color-card: #ffffff;
-  --color-card-foreground: #091d42;
-  --color-muted: #ebf0f7;
-  --color-muted-foreground: #4c6082;
-  --color-border: #dbe4f0;
+  --color-card-foreground: #1e293b;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+  --color-border: #e2e8f0;
   --color-destructive: #dc2626;
   --color-ring: #0150c9;
-  --color-brand-red: #ee2d29;
-  --color-brand-blue: #0150c9;
-  --color-brand-gold: #facc15;
+  --color-brand-red: #c81e24;
+  --color-brand-blue: #1d5bbf;
+  --color-brand-gold: #eab308;
   --font-display: var(--font-plus-jakarta);
   --font-body: var(--font-plus-jakarta);
   --font-mono-tech: var(--font-jetbrains-mono);
@@ -55,20 +55,20 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-brand-blue);
   outline-offset: 2px;
 }
 
 .bg-grid-industrial {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
 .bg-grid-light {
   background-image:
-    linear-gradient(to right, rgba(1, 80, 201, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(1, 80, 201, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(23, 43, 77, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 43, 77, 0.03) 1px, transparent 1px);
   background-size: 32px 32px;
 }

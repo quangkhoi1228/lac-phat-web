@@ -31,17 +31,17 @@ export default async function ProductsPage({ searchParams }: Props) {
 
   return (
     <div>
-      <section className="bg-grid-industrial border-b border-white/10 bg-[var(--color-primary)] py-12 text-white md:py-16">
+      <section className="bg-grid-light border-b border-[var(--color-border)] bg-gradient-to-br from-[#eef4fb] via-[#f8fafc] to-white py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
-          <p className="text-xs font-bold tracking-[0.2em] text-[var(--color-brand-gold)] uppercase">
+          <p className="text-xs font-bold tracking-[0.2em] text-[var(--color-brand-blue)] uppercase">
             Danh mục hóa chất
           </p>
           <div className="mt-2 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
+              <h1 className="text-3xl font-bold tracking-tight text-[var(--color-primary)] md:text-4xl">
                 Sản phẩm Lạc Phát
               </h1>
-              <p className="mt-2 max-w-xl text-sm text-white/75 md:text-base">
+              <p className="mt-2 max-w-xl text-sm text-[var(--color-secondary)] md:text-base">
                 Giải pháp hóa chất xử lý bề mặt kim loại cho sơn tĩnh điện, xi
                 mạ, nhôm, tôn và inox.
               </p>
@@ -51,12 +51,12 @@ export default async function ProductsPage({ searchParams }: Props) {
               {category ? (
                 <input type="hidden" name="category" value={category} />
               ) : null}
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-white/50" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-muted-foreground)]" />
               <input
                 name="q"
                 defaultValue={q ?? ""}
                 placeholder="Tìm tên hóa chất, mã SKU..."
-                className="w-full rounded-xl border border-white/20 bg-white/10 py-2.5 pr-4 pl-10 text-sm text-white backdrop-blur-md transition outline-none placeholder:text-white/55 focus:border-[var(--color-brand-gold)] focus:bg-white/15"
+                className="w-full rounded-xl border border-[var(--color-border)] bg-white py-2.5 pr-4 pl-10 text-sm text-[var(--color-foreground)] shadow-2xs transition outline-none placeholder:text-[var(--color-muted-foreground)]/80 focus:border-[var(--color-brand-blue)] focus:ring-2 focus:ring-[var(--color-brand-blue)]/15"
               />
             </form>
           </div>

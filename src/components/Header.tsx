@@ -29,31 +29,30 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-white/90 shadow-xs backdrop-blur-xl">
-      <div className="h-0.5 w-full bg-gradient-to-r from-[var(--color-brand-red)] via-[var(--color-brand-gold)] to-[var(--color-brand-blue)]" />
-      <div className="hidden border-b border-white/10 bg-[var(--color-primary)] text-xs text-white/80 md:block">
+    <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-white/92 shadow-2xs backdrop-blur-xl">
+      <div className="hidden border-b border-[var(--color-border)] bg-[var(--color-muted)]/70 text-xs text-[var(--color-secondary)] md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 md:px-6">
           <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5 font-medium text-white/90">
-              <ShieldCheck className="h-3.5 w-3.5 text-[var(--color-brand-gold)]" />
+            <span className="inline-flex items-center gap-1.5 font-medium text-[var(--color-primary)]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[var(--color-brand-blue)]" />
               Giải pháp hóa chất xử lý bề mặt công nghiệp chuẩn Mỹ
             </span>
-            <span className="hidden text-white/30 lg:inline">|</span>
-            <span className="hidden text-white/70 lg:inline">
+            <span className="hidden text-[var(--color-border)] lg:inline">|</span>
+            <span className="hidden text-[var(--color-muted-foreground)] lg:inline">
               {company.office}
             </span>
           </div>
           <div className="flex items-center gap-4">
             <a
               href={`tel:${company.hotline.replace(/\./g, "")}`}
-              className="inline-flex items-center gap-1.5 font-mono font-medium text-white transition hover:text-[var(--color-brand-gold)]"
+              className="inline-flex items-center gap-1.5 font-mono font-semibold text-[var(--color-primary)] transition hover:text-[var(--color-accent)]"
             >
-              <Phone className="h-3 w-3 text-[var(--color-brand-gold)]" />
+              <Phone className="h-3 w-3 text-[var(--color-accent)]" />
               {company.hotlineDisplay}
             </a>
             <Link
               href="/lien-he"
-              className="inline-flex items-center gap-1 font-semibold text-[var(--color-brand-gold)] transition hover:underline"
+              className="inline-flex items-center gap-1 font-semibold text-[var(--color-brand-blue)] transition hover:underline"
             >
               Báo giá nhanh <ArrowRight className="h-3 w-3" />
             </Link>
@@ -89,8 +88,8 @@ export function Header() {
                 className={cn(
                   "rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200",
                   active
-                    ? "bg-[var(--color-accent)] text-white shadow-xs"
-                    : "text-[var(--color-secondary)] hover:bg-[var(--color-muted)] hover:text-[var(--color-accent)]",
+                    ? "bg-[var(--color-accent)]/10 font-semibold text-[var(--color-accent)]"
+                    : "text-[var(--color-secondary)] hover:bg-[var(--color-muted)] hover:text-[var(--color-primary)]",
                 )}
               >
                 {item.label}
@@ -155,7 +154,7 @@ export function Header() {
                   className={cn(
                     "rounded-lg px-3.5 py-2.5 text-sm font-medium transition",
                     active
-                      ? "bg-[var(--color-accent)] text-white"
+                      ? "bg-[var(--color-accent)]/10 font-semibold text-[var(--color-accent)]"
                       : "text-[var(--color-primary)] hover:bg-[var(--color-muted)]",
                   )}
                 >

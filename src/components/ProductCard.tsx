@@ -18,7 +18,7 @@ export function ProductCard({ product }: { product: Product }) {
           sizes="(max-width:768px) 100vw, (max-width:1280px) 50vw, 25vw"
         />
         {product.sku ? (
-          <span className="absolute top-3 left-3 rounded-md border border-white/30 bg-[var(--color-brand-blue)]/90 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wide text-white uppercase backdrop-blur-sm">
+          <span className="absolute top-3 left-3 rounded-md border border-[var(--color-brand-blue)]/20 bg-white/92 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wide text-[var(--color-brand-blue)] uppercase shadow-2xs backdrop-blur-sm">
             {product.sku}
           </span>
         ) : null}

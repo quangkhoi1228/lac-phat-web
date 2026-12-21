@@ -17,7 +17,7 @@ export function CategoryCard({ category }: { category: Category }) {
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           sizes="(max-width:768px) 100vw, 33vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#06183d]/95 via-[#0a2458]/45 to-[#0150c9]/10 transition-opacity duration-300" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#13223d]/85 via-[#172b4d]/25 to-transparent transition-opacity duration-300" />
       </div>
 
       <span className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-md transition-all duration-300 group-hover:border-[var(--color-accent)] group-hover:bg-[var(--color-accent)]">

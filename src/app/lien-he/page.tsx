@@ -10,15 +10,15 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div>
-      <section className="bg-grid-industrial border-b border-white/10 bg-[var(--color-primary)] py-12 text-white md:py-16">
+      <section className="bg-grid-light border-b border-[var(--color-border)] bg-gradient-to-br from-[#eef4fb] via-[#f8fafc] to-white py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
-          <p className="text-xs font-bold tracking-[0.2em] text-[var(--color-brand-gold)] uppercase">
+          <p className="text-xs font-bold tracking-[0.2em] text-[var(--color-brand-blue)] uppercase">
             Hỗ trợ kỹ thuật & Báo giá
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[var(--color-primary)] md:text-4xl">
             Liên hệ Lạc Phát
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-white/75 md:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-[var(--color-secondary)] md:text-base">
             Tư vấn kỹ thuật, báo giá hóa chất công nghiệp và hỗ trợ tối ưu quy
             trình xử lý bề mặt kim loại.
           </p>
