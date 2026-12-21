@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lạc Phát Web (Next.js + Convex + Clerk)
 
-## Getting Started
+Repo độc lập cho website mới của Công ty Hóa chất Lạc Phát (tách khỏi WordPress tại `lac-phat/`).
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router) + Tailwind CSS 4
+- **Convex** — database & backend functions
+- **Clerk** — đăng nhập / đăng ký
+- UI theo hướng **Trust & Authority** (UI UX Pro Max / [uupm.cc](https://uupm.cc))
+
+## Chạy local
 
 ```bash
+cd /Volumes/home/Project/lac-phat-web
+cp .env.local.example .env.local
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở [http://localhost:3000](http://localhost:3000) (hoặc port khác nếu 3000 đang bận).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Site chạy được ngay với dữ liệu seed + ảnh đã migrate trong `public/media/` — **không bắt buộc** có Convex/Clerk để xem UI.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Bật Convex
 
-## Learn More
+```bash
+npx convex dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Sau khi tạo deployment:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Copy `NEXT_PUBLIC_CONVEX_URL` vào `.env.local`
+2. Seed dữ liệu: `npx convex run seed:run`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Bật Clerk
 
-## Deploy on Vercel
+1. Tạo app tại [clerk.com](https://clerk.com)
+2. Bật integration **Convex** trong Clerk Dashboard
+3. Điền `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` + `CLERK_SECRET_KEY`
+4. Trên Convex:  
+   `npx convex env set CLERK_JWT_ISSUER_DOMAIN https://xxx.clerk.accounts.dev`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Trang đã có
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Route | Nội dung |
+|-------|----------|
+| `/` | Hero, về công ty, danh mục, sản phẩm, video, tin tức, đối tác |
+| `/gioi-thieu` | Giới thiệu |
+| `/san-pham` | Catalog + filter + search |
+| `/san-pham/[slug]` | Chi tiết + form báo giá |
+| `/video` | Video YouTube |
+| `/tin-tuc` | Tin tức |
+| `/tuyen-dung` | Tuyển dụng |
+| `/lien-he` | Liên hệ |
+
+## Ảnh migrate
+
+Ảnh gốc từ WordPress nằm tại `public/media/` (brand, banners, products, categories, news, partners, about).

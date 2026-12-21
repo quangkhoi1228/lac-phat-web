@@ -1,0 +1,78 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { ExternalLink } from "lucide-react";
+import { videos } from "@/data/content";
+
+export const metadata: Metadata = {
+  title: "Video",
+};
+
+export default function VideoPage() {
+  return (
+    <div>
+      <section className="bg-grid-industrial border-b border-white/10 bg-[var(--color-primary)] py-12 text-white md:py-16">
+        <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <p className="text-xs font-bold tracking-[0.2em] text-[var(--color-brand-gold)] uppercase">
+            Thư viện thực tế
+          </p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
+            Video quy trình kỹ thuật
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm text-white/75 md:text-base">
+            Quy trình xử lý bề mặt kim loại trước sơn tĩnh điện và xi mạ công
+            nghiệp.
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-4 py-12 md:px-6 md:py-16">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {videos.map((v) => (
+            <article
+              key={v.slug}
+              className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white shadow-2xs transition hover:shadow-lg"
+            >
+              {v.youtubeId ? (
+                <div className="aspect-video bg-[var(--color-primary)]">
+                  <iframe
+                    title={v.title}
+                    src={`https://www.youtube.com/embed/${v.youtubeId}`}
+                    className="h-full w-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+              ) : (
+                <div className="relative aspect-video bg-[var(--color-muted)]">
+                  <Image
+                    src={v.thumbnail}
+                    alt={v.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width:768px) 100vw, 33vw"
+                  />
+                </div>
+              )}
+              <div className="p-5">
+                <h2 className="text-base font-bold leading-snug text-[var(--color-foreground)]">
+                  {v.title}
+                </h2>
+                {v.youtubeId ? (
+                  <Link
+                    href={`https://www.youtube.com/watch?v=${v.youtubeId}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-accent)] hover:underline"
+                  >
+                    Xem trên YouTube <ExternalLink className="h-3.5 w-3.5" />
+                  </Link>
+                ) : null}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
